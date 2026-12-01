@@ -376,6 +376,27 @@ struct SupportPane: View {
             )
 
             VStack(alignment: .leading, spacing: Space.sm) {
+                Text("Help and feedback")
+                    .font(.callout.weight(.semibold))
+                Text("Setup guides, feature explainers and fixes live in the help center. Feature requests, voting, the roadmap and the changelog live on the feedback board.")
+                    .font(.callout)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                Button {
+                    open("https://interviewai.nilsai.net/help/")
+                } label: {
+                    Label("Help Center", systemImage: "questionmark.circle")
+                }
+                .buttonStyle(QuietButtonStyle())
+                Button {
+                    open("https://interviewai.nilsai.net/")
+                } label: {
+                    Label("Feedback & Roadmap", systemImage: "list.bullet.clipboard")
+                }
+                .buttonStyle(QuietButtonStyle())
+            }
+
+            VStack(alignment: .leading, spacing: Space.sm) {
                 Text("Something broken?")
                     .font(.callout.weight(.semibold))
                 Text("Report it and it is filed as an issue on GitHub, with the app version and system details attached on their own.")
